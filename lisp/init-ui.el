@@ -1,0 +1,167 @@
+;; ~/.emacs.d/lisp/init-ui.el
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Themes
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; Custom theme directory
+(add-to-list 'custom-theme-load-path
+             (expand-file-name "themes" user-emacs-directory))
+
+;; Default theme
+(load-theme 'alabaster-themes-light-bg t)
+
+;; Curated list of favorite themes
+(defvar my/favorite-themes
+  '(modus-operandi-deuteranopia
+    base16-ayu-light
+    base16-catppuccin-late
+    base16-helsinki
+    base16-cerulean-signal-light
+    base16-chicago-day
+    base16-chinoiserie
+    base16-circus
+    doom-one-light
+    base16-default-light
+    base16-google-dark
+    base16-heetch-light
+    base16-kanagawa
+    base16-neovim-light
+    alabaster-themes-light-bg
+    doom-oksolar-light
+    doom-nova
+    doom-monokai-pro
+    doom-miramare
+    doom-material-dark
+    doom-horizon
+    doom-dark+
+    doom-ayu-light
+    doom-ayu-dark
+    base16-vice
+    base16-unikitty-reversible
+    base16-unikitty-light
+    doom-xcode
+    doom-oceanic
+    doom-one)
+  "List of favorite themes for quick cycling.")
+
+(defun my/cycle-theme-from-list (themes)
+  "Cycle to the next theme in THEMES."
+  (let* ((current (seq-find #'custom-theme-enabled-p themes))
+         (remaining (cdr (memq current themes)))
+         (next (or (car remaining) (car themes))))
+    (mapc #'disable-theme custom-enabled-themes)
+    (load-theme next t)
+    (message "Theme: %s" next)))
+
+(defun my/cycle-all-themes ()
+  "Cycle through all installed and custom themes."
+  (interactive)
+  (my/cycle-theme-from-list (custom-available-themes)))
+
+(defun my/cycle-favorite-themes ()
+  "Cycle through `my/favorite-themes'."
+  (interactive)
+  (my/cycle-theme-from-list my/favorite-themes))
+
+;; Modeline
+(use-package doom-modeline
+  :hook (after-init . doom-modeline-mode))
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; GUI & Appearance
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; Classic Emacs interface
+(menu-bar-mode 1)
+(tool-bar-mode -1)
+(tooltip-mode -1)
+(tab-bar-mode 1)
+(scroll-bar-mode -1)
+(fringe-mode -1)
+(global-visual-line-mode 1)
+
+;; Font
+(set-face-attribute 'default nil
+                    :family "FiraCode Nerd Font"
+                    :height 150)
+
+;; Disable audible bell
+(setq ring-bell-function 'ignore)
+
+;; Line numbers & highlighting
+(global-display-line-numbers-mode 1)
+(column-number-mode 1)
+(global-hl-line-mode 1)
+(setq-default indent-tabs-mode nil)
+(setq-default tab-width 4)
+(setq c-basic-offset 4)
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Custom Startup Screen Spacing & Centering
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; Prevent auto-save-list files and the startup recovery notice
+(setq auto-save-list-file-prefix nil)
+
+(defun my/center-splash-buffer (&optional window)
+  "Center the *GNU Emacs* splash buffer and push the version footer to the bottom."
+  (let ((win (or window (get-buffer-window "*GNU Emacs*"))))
+    (when (and win (window-live-p win))
+      (with-current-buffer (window-buffer win)
+        (let ((inhibit-read-only t))
+          ;; 1. Keep vertical line spacing active
+          (setq-local line-spacing 10)
+
+          ;; 2. Horizontal centering via left margin
+          (let* ((win-width (window-body-width win))
+                 (content-width 74)
+                 (left-margin (max 0 (/ (- win-width content-width) 2))))
+            (set-window-margins win left-margin 0))
+
+          ;; 3. Strip any existing blank padding lines at top & before footer
+          (save-excursion
+            (goto-char (point-min))
+            (while (looking-at-p "^$")
+              (delete-char 1))
+            (when (re-search-forward "^This is GNU Emacs" nil t)
+              (beginning-of-line)
+              (while (and (> (point) (point-min))
+                          (save-excursion (forward-line -1) (looking-at-p "^$")))
+                (forward-line -1)
+                (delete-char 1))))
+
+          ;; 4. Center top content & push footer all the way down
+          (save-excursion
+            (let* ((win-height (window-body-height win))
+                   (line-scale 1.6)
+                   (visual-rows (floor (/ win-height line-scale)))
+                   (footer-pos (progn
+                                 (goto-char (point-min))
+                                 (if (re-search-forward "^This is GNU Emacs" nil t)
+                                     (line-beginning-position)
+                                   (point-max))))
+                   (main-lines (count-lines (point-min) footer-pos))
+                   (footer-lines (count-lines footer-pos (point-max)))
+                   (available-for-main (- visual-rows footer-lines 1))
+                   (top-pad (max 1 (/ (- available-for-main main-lines) 2)))
+                   (bottom-pad (max 1 (- visual-rows top-pad main-lines footer-lines 1))))
+              (goto-char (point-min))
+              (insert (make-string top-pad ?\n))
+              (when (re-search-forward "^This is GNU Emacs" nil t)
+                (beginning-of-line)
+                (insert (make-string bottom-pad ?\n))))))))))
+
+(defun my/setup-splash-screen (&rest _)
+  "Apply spacing and auto-centering hooks to the startup screen."
+  (when-let ((buf (get-buffer "*GNU Emacs*")))
+    (with-current-buffer buf
+      (add-hook 'window-size-change-functions #'my/center-splash-buffer nil t)
+      (my/center-splash-buffer))))
+
+(advice-add 'fancy-startup-screen :after #'my/setup-splash-screen)
+(advice-add 'about-emacs :after #'my/setup-splash-screen)
+
+(provide 'init-ui)

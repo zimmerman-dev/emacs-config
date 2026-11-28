@@ -1,0 +1,132 @@
+#+TITLE: Emacs Personal Keybindings Cheat Sheet
+#+STARTUP: overview
+#+AUTHOR: jzimmerman3
+
+* Config & Themes
+
+| Key   | Action                                              |
+|-------+-----------------------------------------------------|
+| =C-c k= | Open this keybindings cheat sheet (=keybindings.org=) |
+| =C-c i= | Open =init.el=                                        |
+| =C-c t= | Cycle through *all* themes                            |
+| =C-c T= | Cycle through *favorite* themes                       |
+
+* Built-in Essentials (Files, Buffers & Windows)
+
+| Key     | Action                                                |
+|---------+-------------------------------------------------------|
+| =C-x C-f= | Find / open file (or create new file)                 |
+| =C-x C-s= | Save current buffer                                   |
+| =C-x s=   | Save *all* open modified buffers (prompts for each)     |
+| =C-x C-w= | Save As (write buffer to a new filename)              |
+| =C-x b=   | Switch to another open buffer                         |
+| =C-x k=   | Kill (close) current buffer                           |
+| =C-x C-b= | Open interactive buffer list (=ibuffer= / =list-buffers=) |
+| =C-x 2=   | Split window horizontally (top / bottom)              |
+| =C-x 3=   | Split window vertically (left / right)                |
+| =C-x 0=   | Close current window                                  |
+| =C-x 1=   | Close all other windows (keep current full-screen)    |
+| =C-x o=   | Jump cursor to next window                            |
+| =C-g=     | Cancel / quit any stuck command or minibuffer prompt  |
+
+* Built-in Navigation & Editing
+
+| Key             | Action                                              |
+|-----------------+-----------------------------------------------------|
+| =C-a= / =C-e=       | Beginning / end of line (also =C-;= for end of line)  |
+| =M-f= / =M-b=       | Move forward / backward one word                    |
+| =M-<= / =M->=       | Jump to very top / very bottom of file              |
+| =M-g g=           | Jump to specific line number                        |
+| =C-v= / =M-v=       | Scroll page down / up                               |
+| =C-l=             | Recenter screen on cursor (center -> top -> bottom) |
+| =C-SPC=           | Set mark (start text selection)                     |
+| =M-w= / =C-w= / =C-y= | Copy / Cut / Paste (Yank)                           |
+| =M-y=             | Cycle through previous copied items after =C-y=       |
+| =C-k=             | Cut (kill) from cursor to end of line               |
+| =C-/= (or =C-_=)    | Undo                                                |
+| =M-;=             | Comment / uncomment selected region or current line |
+
+* Built-in Power Moves & Deep Cuts
+
+| Key                   | Action                                                             |
+|-----------------------+--------------------------------------------------------------------|
+| =C-s= / =C-r=             | Incremental search forward / backward                              |
+| =M-%=                   | Interactive Search & Replace (=y= replace, =n= skip, =!= replace all)    |
+| =C-M-%=                 | Regex Search & Replace                                             |
+| =M-s o=                 | =occur=: List all lines matching a search term in a clickable buffer |
+| =M-s .=                 | Search immediately for the symbol/word under cursor                |
+| =M-^=                   | Join current line with the line above it                           |
+| =M-\=                   | Delete all spaces and tabs around cursor                           |
+| =M-SPC=                 | Collapse multiple spaces into a single space                       |
+| =M-u= / =M-l= / =M-c=       | UPPERCASE / lowercase / Capitalize next word                       |
+| =C-x (= / =C-x )= / =C-x e= | Start recording macro / stop recording / execute macro             |
+| =C-x r SPC <char>=      | Save cursor position to register =<char>=                            |
+| =C-x r j <char>=        | Jump back to saved register =<char>=                                 |
+| =C-x h=                 | Select entire buffer                                               |
+| =C-h k=                 | Describe Key: Press any shortcut to see what command it runs       |
+| =C-h f=                 | Describe Function: Look up documentation for any Emacs function    |
+
+* Custom Shortcuts & Helpers
+
+| Key                  | Action                                                     |
+|----------------------+------------------------------------------------------------|
+| =M-j=                  | Avy jump to visible characters                             |
+| =C-;=                  | Jump to end of line                                        |
+| =C-<return>=           | Insert new indented line below current line                |
+| =C-M-o=                | Insert empty line above current line without moving cursor |
+| =C-<left>= / =C-<right>= | Shrink / enlarge window horizontally                       |
+| =C-<down>= / =C-<up>=    | Shrink / enlarge window vertically                         |
+| =<C-tab>=              | Switch to next tab                                         |
+| =C-x N=                | Create new workspace tab                                   |
+| =C-x K=                | Close current workspace tab                                |
+| =C-x t= then =n= / =p=     | Transient buffer switcher (next / previous buffer)         |
+| =C-c n=                | Make new frame *(overlaps with Org-roam prefix)*             |
+| =C-c f=                | Switch to other frame                                      |
+
+* Dirvish (=C-c d= to toggle open/close)
+
+| Key      | Action                                                  |
+|----------+---------------------------------------------------------|
+| =C-c d=    | Toggle Dirvish open / closed                            |
+| =n= / =p=    | Move cursor down / up                                   |
+| =TAB=      | Expand / collapse subfolder inline                      |
+| =.=        | Toggle dotfiles hidden / visible                        |
+| =s=        | Quick sort menu (name, time, size, extension)           |
+| =?=        | File info popup (permissions, MIME, size)               |
+| =RET= / =f=  | Open file or enter directory                            |
+| =o v=      | Close Dirvish & open in *vertical* split                  |
+| =o h=      | Close Dirvish & open in *horizontal* split                |
+| =o o=      | Close Dirvish & open in *existing* other window           |
+| =o t=      | Close Dirvish & open in *new tab*                         |
+| =c f=      | Create new empty file                                   |
+| =c d=      | Create new directory (also =+=)                           |
+| =R=        | Rename file/folder (=C-x C-q= for batch edit)             |
+| =d= then =x= | Flag for deletion (=d=), undo (=u=), permanently delete (=x=) |
+
+* LSP (=C-c l= prefix in code files)
+
+| Key       | Action                                          |
+|-----------+-------------------------------------------------|
+| =M-.=       | Jump to definition (=xref-find-definitions=)      |
+| =M-,=       | Jump back from definition (=xref-go-back=)        |
+| =C-c l r r= | Rename symbol across entire project             |
+| =C-c l a a= | Execute code action (auto-imports, quick fixes) |
+| =C-c l g r= | Find all references to symbol under cursor      |
+| =C-c l g i= | Jump to implementation                          |
+| =C-c l h h= | Show documentation / type signature at point    |
+| =C-c l = == | Format entire buffer                            |
+| =C-c l = r= | Format selected region                          |
+| =C-c l F r= | Restart LSP workspace server                    |
+
+* Tools, Notes & Git
+
+| Key     | Action                            |
+|---------+-----------------------------------|
+| =<f7>=    | Open =vterm= terminal               |
+| =C-c g=   | Open EAF Git client               |
+| =C-c m g= | Toggle Grip Markdown live preview |
+| =C-c n f= | Org-roam: Find note               |
+| =C-c n i= | Org-roam: Insert note link        |
+| =C-c n c= | Org-roam: Capture note            |
+| =C-c n l= | Org-roam: Toggle backlinks buffer |
+| =C-c n j= | Org-roam: Today's daily note      |

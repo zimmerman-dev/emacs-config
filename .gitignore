@@ -1,0 +1,16 @@
+# Ignore everything in ~/.emacs.d/ by default (all caches, elpa, site-lisp, dbs)
+*
+
+# Track ONLY these specific configuration files and folders
+!.gitignore
+!README.md
+!LICENSE
+!init.el
+!custom.el
+!keybindings.org
+!lisp/
+!lisp/*.el
+!themes/
+!themes/**
+!snippets/
+!snippets/**

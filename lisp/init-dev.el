@@ -1,0 +1,115 @@
+;; ~/.emacs.d/lisp/init-dev.el
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; LSP (Language Server Protocol)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(use-package lsp-mode
+  :commands (lsp lsp-deferred)
+  :hook
+  ((c-mode . lsp-deferred)
+   (c++-mode . lsp-deferred)
+   (php-mode . lsp-deferred)
+   (web-mode . lsp-deferred)
+   (js2-mode . lsp-deferred)
+   (css-mode . lsp-deferred))
+  :init
+  (setq lsp-keymap-prefix "C-c l")
+  :custom
+  (lsp-diagnostics-provider :flymake)
+  (lsp-enable-symbol-highlighting t)
+  (lsp-enable-snippet t)
+  (lsp-enable-on-type-formatting nil)
+  ;; Use Emacs built-in completion instead of Company
+  (lsp-completion-provider :none))
+
+(use-package lsp-ui
+  :after lsp-mode
+  :hook
+  (lsp-mode . lsp-ui-mode)
+  :custom
+  (lsp-ui-doc-enable t)
+  (lsp-ui-doc-position 'at-point)
+  (lsp-ui-sideline-enable t))
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Java Development
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(use-package lsp-java
+  :hook ((java-mode . lsp-deferred)
+         (java-ts-mode . lsp-deferred))
+  :custom
+  (lsp-java-format-tab-size 4)
+  (lsp-java-format-insert-spaces t))
+
+;; Java comment continuation
+(add-hook 'java-mode-hook
+          (lambda ()
+            (local-set-key (kbd "RET")
+                           #'c-context-line-break)))
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Web Development & Databases
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; HTML
+(use-package web-mode
+  :mode "\\.html?\\'"
+  :custom
+  (web-mode-enable-auto-quoting nil))
+
+;; Emmet
+(use-package emmet-mode
+  :hook (web-mode css-mode)
+  :custom
+  (emmet-self-closing-tag-style " /"))
+
+;; JavaScript
+(use-package js2-mode
+  :mode "\\.js\\'"
+  :interpreter "node"
+  :custom
+  (js2-basic-offset 2))
+
+;; PHP
+(use-package php-mode
+  :mode "\\.php\\'")
+
+;; SQL
+(use-package sql
+  :ensure nil
+  :mode "\\.sql\\'")
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Lisp, Completion, Snippets & Editing Helpers
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;; SLIME (Common Lisp)
+(setq inferior-lisp-program "sbcl")
+
+;; Built-in completion preview (Emacs 30+)
+(use-package completion-preview
+  :ensure nil
+  :hook (prog-mode . completion-preview-mode))
+
+;; Snippets
+(use-package yasnippet
+  :config
+  (yas-global-mode 1))
+
+(use-package yasnippet-snippets
+  :after yasnippet)
+
+;; Color codes highlighting
+(use-package rainbow-mode
+  :hook
+  (prog-mode . rainbow-mode))
+
+;; Autopairs
+(electric-pair-mode 1)
+
+(provide 'init-dev)
