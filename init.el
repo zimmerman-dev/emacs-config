@@ -41,6 +41,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (require 'init-ui)
+(require 'init-completion)
 (require 'init-dirvish)
 (require 'init-tools)
 (require 'init-org)
