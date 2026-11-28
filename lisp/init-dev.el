@@ -91,10 +91,10 @@
 ;; SLIME (Common Lisp)
 (setq inferior-lisp-program "sbcl")
 
-;; Built-in completion preview (Emacs 30+)
-(use-package completion-preview
-  :ensure nil
-  :hook (prog-mode . completion-preview-mode))
+;; Built-in completion preview (Emacs 30+) [commented out for corfu]
+;;(use-package completion-preview
+;;  :ensure nil
+;;  :hook (prog-mode . completion-preview-mode))
 
 ;; Snippets
 (use-package yasnippet

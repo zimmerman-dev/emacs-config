@@ -15,7 +15,7 @@ Everything is split into focused modules under `lisp/` and loaded via `init.el`:
 - **`lisp/init-eaf.el`** — Emacs Application Framework (browser, PDF viewer, media players, Git, etc.).
 - **`lisp/init-keybindings.el`** — Global custom shortcuts and window/buffer helpers.
 - **`keybindings.org`** — Quick-reference cheat sheet (accessible anytime with `C-c k`).
-- **`lisp/init-completion.el`** — Minibuffer completion (`vertico`, `orderless`, `marginalia`, `savehist`) and `which-key`.
+- **`lisp/init-completion.el`** — Minibuffer completion (`vertico`, `orderless`, `marginalia`, `savehist`), `which-key`, and in-buffer autocomplete (`corfu` with `nerd-icons` and doc popups).
 
 ## Setup
 
