@@ -27,5 +27,5 @@ Everything is split into focused modules under `lisp/` and loaded via `init.el`:
 
 ## License
 
-[gpl-2.0](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+This configuration is licensed under the [GPL-2.0](LICENSE).
 
