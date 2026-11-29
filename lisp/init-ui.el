@@ -15,7 +15,7 @@
 (defvar my/favorite-themes
   '(modus-operandi-deuteranopia
     base16-ayu-light
-    base16-catppuccin-late
+    base16-catppuccin-latte
     base16-helsinki
     base16-cerulean-signal-light
     base16-chicago-day
@@ -41,7 +41,7 @@
     base16-unikitty-reversible
     base16-unikitty-light
     doom-xcode
-    doom-oceanic
+    doom-oceanic-next
     doom-one)
   "List of favorite themes for quick cycling.")
 
