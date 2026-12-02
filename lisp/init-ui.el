@@ -1,6 +1,40 @@
 ;; ~/.emacs.d/lisp/init-ui.el
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Clean Centered Focus Mode (Olivetti)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(use-package olivetti
+  :custom
+  (olivetti-body-width 100)
+  :init
+  (add-hook 'org-mode-hook #'olivetti-mode)
+  (add-hook 'markdown-mode-hook #'olivetti-mode)
+  (add-hook 'olivetti-mode-hook
+            (lambda ()
+              (if olivetti-mode
+                  (progn
+                    (display-line-numbers-mode -1)
+                    (setq-local line-spacing 4))
+                (display-line-numbers-mode 1)
+                (setq-local line-spacing nil)))))
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Stripes (off)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;(use-package stripes
+;;  :ensure t
+;;  :hook ((text-mode prog-mode) . stripes-mode)
+;;  :config
+;;  ;; Set to 1 for every other line, or 2/3 for wider bands
+;;  (setq stripes-unit 1)
+;;  ;; Pick a subtle background shade that slightly contrasts with your theme
+;;  (set-face-background 'stripes "#fcfcfc"))
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Themes
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -10,6 +44,7 @@
 
 ;; Default theme
 (load-theme 'alabaster-themes-light-bg t)
+(set-face-attribute 'fringe nil :background nil) ; Apply on Startup
 
 ;; Curated list of favorite themes
 (defvar my/favorite-themes
@@ -52,6 +87,7 @@
          (next (or (car remaining) (car themes))))
     (mapc #'disable-theme custom-enabled-themes)
     (load-theme next t)
+    (set-face-attribute 'fringe nil :background nil) ; Re-apply after theme load
     (message "Theme: %s" next)))
 
 (defun my/cycle-all-themes ()
@@ -79,13 +115,13 @@
 (tooltip-mode -1)
 (tab-bar-mode 1)
 (scroll-bar-mode -1)
-(fringe-mode -1)
 (global-visual-line-mode 1)
+(fringe-mode '())
 
 ;; Font
 (set-face-attribute 'default nil
                     :family "FiraCode Nerd Font"
-                    :height 150)
+                    :height 130)
 
 ;; Disable audible bell
 (setq ring-bell-function 'ignore)
