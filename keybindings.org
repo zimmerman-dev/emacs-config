@@ -89,6 +89,8 @@
 |----------+---------------------------------------------------------|
 | =C-c d=    | Toggle Dirvish open / closed                            |
 | =n= / =p=    | Move cursor down / up                                   |
+| =^=        | Go up to parent directory                               |
+| =-= / =_=    | Go back / forward in visited directory history          |
 | =TAB=      | Expand / collapse subfolder inline                      |
 | =.=        | Toggle dotfiles hidden / visible                        |
 | =s=        | Quick sort menu (name, time, size, extension)           |
@@ -118,7 +120,33 @@
 | =C-c l = r= | Format selected region                          |
 | =C-c l F r= | Restart LSP workspace server                    |
 
-* Tools, Notes & Git
+* SQL (=sql-mode= + =sqls= LSP)
+
+| Key     | Action                                                |
+|---------+-------------------------------------------------------|
+| =C-c C-l= | Execute *only* the current line under cursor            |
+| =C-c C-e= | Execute selected lines (or entire file if none)       |
+| =C-c C-p= | Execute multi-line statement / paragraph under cursor |
+| =C-c C-d= | Switch active MySQL database                          |
+| =C-c C-t= | Show all tables in active database                    |
+
+* Java (=java-mode= + =lsp-java=)
+
+| Key         | Action                                                      |
+|-------------+-------------------------------------------------------------|
+| =C-c l r o=   | Organize imports (add missing & remove unused)              |
+| =C-c l a a=   | Quick fix / code action (generate getters/setters, etc.)    |
+| =C-c l g i=   | Jump to interface / method implementation                   |
+| =C-c l g t=   | Jump to type definition                                     |
+| =C-c l r r=   | Rename class, method, or variable across entire project     |
+| =C-c l r m=   | Extract selected code into a new method                     |
+| =C-c l r v=   | Extract expression into a local variable                    |
+| =C-c l b b=   | Compile / build Java project (=lsp-java-build-project=)       |
+| =C-c l u=     | Update Maven / Gradle project configuration                 |
+| =C-c l F r=   | Restart =jdtls= server (if workspace gets stuck)              |
+
+* Tools,
+  Notes & Git
 
 | Key     | Action                            |
 |---------+-----------------------------------|

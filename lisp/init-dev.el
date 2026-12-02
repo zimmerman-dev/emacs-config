@@ -12,6 +12,7 @@
    (php-mode . lsp-deferred)
    (web-mode . lsp-deferred)
    (js2-mode . lsp-deferred)
+   (sql-mode . lsp-deferred)
    (css-mode . lsp-deferred))
   :init
   (setq lsp-keymap-prefix "C-c l")
@@ -81,8 +82,17 @@
 ;; SQL
 (use-package sql
   :ensure nil
-  :mode "\\.sql\\'")
+  :mode ("\\.sql\\'" . sql-mode)
+  :custom
+  (sql-product 'mysql)
+  :config
+  (with-eval-after-load 'lsp-mode
+    (add-to-list 'lsp-disabled-clients 'sql-ls)))
 
+;; Clutch
+(use-package clutch
+  :ensure t
+  :commands (clutch-connect clutch-query-mysql))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Lisp, Completion, Snippets & Editing Helpers
