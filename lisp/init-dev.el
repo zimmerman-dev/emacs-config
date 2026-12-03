@@ -83,11 +83,38 @@
 (use-package sql
   :ensure nil
   :mode ("\\.sql\\'" . sql-mode)
+  :init
+  (setq sql-connection-alist
+        '((azure-mysql
+           (sql-product 'mysql)
+           (sql-server "madcoll-sql.mysql.database.azure.com")
+           (sql-user "jzimmerman3")
+           (sql-port 3306))))
   :custom
   (sql-product 'mysql)
+  (sql-mysql-program "mycli")
+  (sql-mysql-options '("--ssl"))
   :config
   (with-eval-after-load 'lsp-mode
-    (add-to-list 'lsp-disabled-clients 'sql-ls)))
+    (add-to-list 'lsp-disabled-clients 'sql-ls))
+  
+  (defun my/lsp-sql-execute ()
+    "Execute active region (trimmed), or current SQL paragraph via `sql`."
+    (interactive)
+    (if (use-region-p)
+        (let ((beg (region-beginning))
+              (end (save-excursion
+                     (goto-char (region-end))
+                     (skip-chars-backward " \t\n\r")
+                     (point))))
+      (lsp-sql-execute-query beg end))
+  (lsp-sql-execute-paragraph)))
+
+(define-key sql-mode-map (kbd "C-c C-e") #'my/lsp-sql-execute)
+(define-key sql-mode-map (kbd "C-c C-d") #'lsp-sql-switch-database)
+(define-key sql-mode-map (kbd "C-c C-t") #'lsp-sql-show-tables)
+(define-key sql-mode-map (kbd "C-c C-b") #'sql-send-buffer)
+(define-key sql-mode-map (kbd "C-c C-r") #'sql-send-region))
 
 ;; Clutch
 (use-package clutch
