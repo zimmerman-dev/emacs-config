@@ -43,12 +43,13 @@
              (expand-file-name "themes" user-emacs-directory))
 
 ;; Default theme
-(load-theme 'alabaster-themes-light-bg t)
+(load-theme 'doom-spacegrey t)
 (set-face-attribute 'fringe nil :background nil) ; Apply on Startup
 
 ;; Curated list of favorite themes
 (defvar my/favorite-themes
-  '(modus-operandi-deuteranopia
+  '(alabaster-themes-light-bg
+    alabaster-themes-dark
     base16-ayu-light
     base16-catppuccin-latte
     base16-helsinki
@@ -56,28 +57,29 @@
     base16-chicago-day
     base16-chinoiserie
     base16-circus
-    doom-one-light
     base16-default-light
     base16-google-dark
     base16-heetch-light
     base16-kanagawa
     base16-neovim-light
-    alabaster-themes-light-bg
+    base16-vice
+    base16-unikitty-reversible
+    base16-unikitty-light
+    doom-one-light
     doom-oksolar-light
     doom-nova
     doom-monokai-pro
-    doom-miramare
     doom-material-dark
     doom-horizon
     doom-dark+
     doom-ayu-light
     doom-ayu-dark
-    base16-vice
-    base16-unikitty-reversible
-    base16-unikitty-light
     doom-xcode
     doom-oceanic-next
-    doom-one)
+    doom-one
+    doom-sourcerer
+    doom-spacegrey
+    modus-operandi-deuteranopia)
   "List of favorite themes for quick cycling.")
 
 (defun my/cycle-theme-from-list (themes)
@@ -118,10 +120,15 @@
 (global-visual-line-mode 1)
 (fringe-mode '())
 
+;; Frame and Window appearance and behavior
+(set-frame-parameter nil 'undecorated t)
+(setq frame-resize-pixelwise t)
+(setq window-resize-pixelwise t)
+
 ;; Font
 (set-face-attribute 'default nil
                     :family "FiraCode Nerd Font"
-                    :height 130)
+                    :height 120)
 
 ;; Disable audible bell
 (setq ring-bell-function 'ignore)

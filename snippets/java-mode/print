@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: Java print
+# key: print
+# --
+System.out.print($0);

@@ -145,7 +145,7 @@
 | =C-c l u=     | Update Maven / Gradle project configuration                 |
 | =C-c l F r=   | Restart =jdtls= server (if workspace gets stuck)              |
 
-* Tools,
+* Tools
   Notes & Git
 
 | Key     | Action                            |
