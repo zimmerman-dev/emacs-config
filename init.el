@@ -47,6 +47,7 @@
 (require 'init-org)
 (require 'init-dev)
 (require 'init-eaf)
+(require 'init-markdown)
 (require 'init-keybindings)
 
 ;;; init.el ends here

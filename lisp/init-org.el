@@ -14,11 +14,11 @@
   (org-adapt-indentation t)
 
   ;; Agenda files
-  (org-agenda-files '("~/Documents/Notes/todo.org"))
+  (org-agenda-files '("~/Documents/Notes/todo.org")))
 
-  :hook
-  ;; Wrap long lines visually without modifying the file
-  (org-mode . visual-line-mode))
+;;  :hook
+;;  ;; Wrap long lines visually without modifying the file
+;;  (org-mode . visual-line-mode))
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

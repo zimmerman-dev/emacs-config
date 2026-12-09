@@ -4,20 +4,20 @@
 ;; Clean Centered Focus Mode (Olivetti)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(use-package olivetti
-  :custom
-  (olivetti-body-width 100)
-  :init
-  (add-hook 'org-mode-hook #'olivetti-mode)
-  (add-hook 'markdown-mode-hook #'olivetti-mode)
-  (add-hook 'olivetti-mode-hook
-            (lambda ()
-              (if olivetti-mode
-                  (progn
-                    (display-line-numbers-mode -1)
-                    (setq-local line-spacing 4))
-                (display-line-numbers-mode 1)
-                (setq-local line-spacing nil)))))
+;;(use-package olivetti
+;;  :custom
+;;  (olivetti-body-width 100)
+;;  :init
+;;  (add-hook 'org-mode-hook #'olivetti-mode)
+;;  (add-hook 'markdown-mode-hook #'olivetti-mode)
+;;  (add-hook 'olivetti-mode-hook
+;;            (lambda ()
+;;              (if olivetti-mode
+;;                  (progn
+;;                    (display-line-numbers-mode -1)
+;;                    (setq-local line-spacing 4))
+;;               (display-line-numbers-mode 1)
+;;                (setq-local line-spacing nil)))))
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -43,7 +43,7 @@
              (expand-file-name "themes" user-emacs-directory))
 
 ;; Default theme
-(load-theme 'doom-spacegrey t)
+(load-theme 'doom-sourcerer t)
 (set-face-attribute 'fringe nil :background nil) ; Apply on Startup
 
 ;; Curated list of favorite themes
@@ -128,7 +128,7 @@
 ;; Font
 (set-face-attribute 'default nil
                     :family "FiraCode Nerd Font"
-                    :height 120)
+                    :height 150)
 
 ;; Disable audible bell
 (setq ring-bell-function 'ignore)
