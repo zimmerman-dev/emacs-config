@@ -25,6 +25,8 @@ Everything is split into focused modules under `lisp/` and loaded via `init.el`:
    ```
 2. Launch Emacs—`use-package` will automatically install the configured MELPA packages on first startup.
 3. *(Optional)* Install [Nerd Fonts](https://nerdfonts.com) (`FiraCode Nerd Font`) and clone [EAF](https://github.com) into `site-lisp/emacs-application-framework/` if using EAF modules.
+4. EAF needs to be installed from github.
+5. Themes are installed through `M-x: list-packages RET`, search for doom-themes, alabaster-themes, modus-themes, ayu-themes, base16-themes.
 
 ## License
 
